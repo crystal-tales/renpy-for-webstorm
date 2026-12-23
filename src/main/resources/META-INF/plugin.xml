@@ -1,6 +1,6 @@
 <idea-plugin>
     <id>com.example.renpy</id>
-    <name>Ren'Py Support</name>
+    <name>RenPy Support for Cosas de Casa</name>
     <vendor>Ren'Py developer</vendor>
     <description><![CDATA[
         Soporte para ficheros Ren'Py (.rpy) en WebStorm: resaltado de sintaxis.
@@ -19,6 +19,11 @@
         <lang.syntaxHighlighterFactory language="Ren'Py"
                                        implementationClass="com.example.renpy.RenpySyntaxHighlighterFactory"/>
 
+        <gotoDeclarationHandler implementation="com.example.renpy.RenpyGotoDeclarationHandler"/>
+
+        <annotator language="Ren'Py"
+                   implementationClass="com.example.renpy.RenpyGameAnnotator"/>
+
         <lang.parserDefinition language="Ren'Py"
                                implementationClass="com.example.renpy.RenpyParserDefinition"/>
 
@@ -29,6 +34,7 @@
                                     implementationClass="com.example.renpy.RenpyDocumentationProvider"/>
 
         <projectService serviceImplementation="com.example.renpy.RenpyIndexService"/>
+        <projectService serviceImplementation="com.example.renpy.RenpyGameApiService"/>
 
         <psi.referenceContributor language="Ren'Py"
                                   implementation="com.example.renpy.RenpyReferenceContributor"/>

@@ -26,6 +26,7 @@ class RenpySyntaxHighlighter : SyntaxHighlighterBase() {
             RenpyTokens.KEYWORD to DefaultLanguageHighlighterColors.KEYWORD,
             RenpyTokens.BUILTIN to DefaultLanguageHighlighterColors.PREDEFINED_SYMBOL,
             RenpyTokens.OPERATOR to DefaultLanguageHighlighterColors.OPERATION_SIGN,
+            RenpyTokens.DOLLAR to DefaultLanguageHighlighterColors.KEYWORD,
             RenpyTokens.OTHER to DefaultLanguageHighlighterColors.IDENTIFIER,
             TokenType.BAD_CHARACTER to DefaultLanguageHighlighterColors.IDENTIFIER,
         )

@@ -13,6 +13,8 @@ object RenpyTokens {
     val BUILTIN = IElementType("RENPY_BUILTIN", RenpyLanguage)
     val IDENTIFIER = IElementType("RENPY_IDENTIFIER", RenpyLanguage)
     val OPERATOR = IElementType("RENPY_OPERATOR", RenpyLanguage)
+    /** '$' al inicio de línea: en Ren'Py indica una línea de Python. */
+    val DOLLAR = IElementType("RENPY_DOLLAR", RenpyLanguage)
     val OTHER = IElementType("RENPY_OTHER", RenpyLanguage)
 }
 
@@ -105,6 +107,10 @@ class RenpyLexer : LexerBase() {
                         else -> RenpyTokens.IDENTIFIER
                     }
                     add(type, start, i)
+                }
+                c == '$' -> {
+                    i++
+                    add(RenpyTokens.DOLLAR, start, i)
                 }
                 "+-*/%=<>!&|^~:.,;()[]{}".indexOf(c) >= 0 -> {
                     i++

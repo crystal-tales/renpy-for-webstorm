@@ -15,6 +15,7 @@ import com.intellij.util.ProcessingContext
  * Referencia desde un identificador a su definición en el proyecto:
  * - "label nombre:" para jump/call
  * - "define nombre = ..." o "default nombre = ..." para variables
+ * - clases y funciones de la API del juego
  *
  * La búsqueda usa RenpyIndexService, así que no vuelve a leer ficheros.
  */
@@ -25,9 +26,13 @@ class RenpyNameReference(element: PsiElement) :
 
     override fun resolve(): PsiElement? {
         val project = element.project
-        val target = RenpyIndexService.getInstance(project).find(name) ?: return null
-        val psiFile = PsiManager.getInstance(project).findFile(target.file) ?: return null
-        return psiFile.findElementAt(target.offset)
+
+        RenpyIndexService.getInstance(project).find(name)?.let { target ->
+            val psiFile = PsiManager.getInstance(project).findFile(target.file) ?: return null
+            return psiFile.findElementAt(target.offset)
+        }
+        // Si no es etiqueta ni variable, puede ser una clase o función de la API del juego
+        return RenpyGameApiService.getInstance(project).resolveTarget(name)
     }
 
     // Sin autocompletado de referencias: el autocompletado de palabras clave ya lo cubre.

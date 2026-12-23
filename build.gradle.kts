@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.example"
-version = "0.1.0"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -27,7 +27,7 @@ kotlin {
 
 intellijPlatform {
     pluginConfiguration {
-        name = "Ren'Py Support"
+        name = "RenPy Support for Cosas de Casa"
         ideaVersion {
             sinceBuild = "263"
             untilBuild = "263.*"
