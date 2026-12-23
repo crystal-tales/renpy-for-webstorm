@@ -1,0 +1,36 @@
+<idea-plugin>
+    <id>com.example.renpy</id>
+    <name>Ren'Py Support</name>
+    <vendor>Ren'Py developer</vendor>
+    <description><![CDATA[
+        Soporte para ficheros Ren'Py (.rpy) en WebStorm: resaltado de sintaxis.
+        El autocompletado y la documentación se añadirán en fases posteriores.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Ren'Py"
+                  implementationClass="com.example.renpy.RenpyFileType"
+                  fieldName="INSTANCE"
+                  language="Ren'Py"
+                  extensions="rpy"/>
+
+        <lang.syntaxHighlighterFactory language="Ren'Py"
+                                       implementationClass="com.example.renpy.RenpySyntaxHighlighterFactory"/>
+
+        <lang.parserDefinition language="Ren'Py"
+                               implementationClass="com.example.renpy.RenpyParserDefinition"/>
+
+        <completion.contributor language="Ren'Py"
+                                implementationClass="com.example.renpy.RenpyCompletionContributor"/>
+
+        <lang.documentationProvider language="Ren'Py"
+                                    implementationClass="com.example.renpy.RenpyDocumentationProvider"/>
+
+        <projectService serviceImplementation="com.example.renpy.RenpyIndexService"/>
+
+        <psi.referenceContributor language="Ren'Py"
+                                  implementation="com.example.renpy.RenpyReferenceContributor"/>
+    </extensions>
+</idea-plugin>
